@@ -1,105 +1,400 @@
+@ -0,0 +1,399 @@
 {
   "info": {
-    "name": "E-commerce API",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "_postman_id": "51e1e853-65fc-4c57-8bd5-a68ce9483af4",
+    "name": "Ecommerce Api ",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "30663918"
   },
   "item": [
     {
-      "name": "Register",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"password\"\n}"
-        },
-        "url": {
-          "raw": "{{base_url}}/api/register",
-          "host": ["{{base_url}}"],
-          "path": ["api", "register"]
-        }
-      }
-    },
-    {
-      "name": "Login",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password\"\n}"
-        },
-        "url": {
-          "raw": "{{base_url}}/api/login",
-          "host": ["{{base_url}}"],
-          "path": ["api", "login"]
-        }
-      }
-    },
-    {
-      "name": "Add to Cart",
+      "name": "Register Api",
       "request": {
         "method": "POST",
         "header": [
           {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
           }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"product_id\": 1,\n  \"qty\": 2\n}"
+          "raw": "{\n  \"name\": \"Shivani\",\n  \"email\": \"shivani@example.com\",\n  \"password\": \"password123\"\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         },
         "url": {
-          "raw": "{{base_url}}/api/cart/items",
-          "host": ["{{base_url}}"],
-          "path": ["api", "cart", "items"]
+          "raw": "http://127.0.0.1:8002/api/v1/register",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "v1",
+            "register"
+          ]
         }
-      }
+      },
+      "response": []
     },
     {
-      "name": "Get Cart",
+      "name": "Login Api",
       "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"shivani@example.com\",\n  \"password\": \"password123\"\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8002/api/v1/login",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "v1",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://127.0.0.1:8002/api/v1/logout",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2|5qyv8KBtkJE248mIYrsfD7H0CJ7EpTwdh3wY1A7892617881",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"shivani@example.com\",\n  \"password\": \"password123\"\n}\n"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8002/api/v1/logout",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "v1",
+            "logout"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Item Added to Cart",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "3|Ikxt6v2DGy8kPKrJinVHvsTVoBvgHWEbCgUc2Tqb1f47efb0",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"product_id\": 5,\n  \"qty\": 2\n}\n"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8002/api/v1/cart/items",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "v1",
+            "cart",
+            "items"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Cart Item",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "3|Ikxt6v2DGy8kPKrJinVHvsTVoBvgHWEbCgUc2Tqb1f47efb0",
+              "type": "string"
+            }
+          ]
+        },
         "method": "GET",
         "header": [
           {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
           }
         ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
         "url": {
-          "raw": "{{base_url}}/api/cart",
-          "host": ["{{base_url}}"],
-          "path": ["api", "cart"]
+          "raw": "http://127.0.0.1:8002/api/v1/cart",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "v1",
+            "cart"
+          ]
         }
-      }
+      },
+      "response": []
     },
     {
-      "name": "Checkout",
+      "name": "Update cart item",
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "4|xP4w1gBZn1z85bbB259evY4vC6XEPv6rn4umce3Q092fa544",
+              "type": "string"
+            }
+          ]
+        },
         "method": "POST",
         "header": [
           {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
           }
         ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "qty",
+              "value": "4",
+              "type": "text",
+              "uuid": "4161dea4-88b6-4004-b179-047b58cbc44d"
+            },
+            {
+              "key": "_method",
+              "value": "put",
+              "type": "text",
+              "uuid": "691ce18a-d5c6-45fa-ac81-1e1095fc05a3"
+            }
+          ]
+        },
         "url": {
-          "raw": "{{base_url}}/api/cart/checkout",
-          "host": ["{{base_url}}"],
-          "path": ["api", "cart", "checkout"]
+          "raw": "http://127.0.0.1:8002/api/v1/cart/items/5",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "v1",
+            "cart",
+            "items",
+            "5"
+          ]
         }
-      }
-    }
-  ],
-  "variable": [
-    {
-      "key": "base_url",
-      "value": "http://localhost:8000"
+      },
+      "response": []
     },
     {
-      "key": "token",
-      "value": ""
+      "name": "Remove Iteam from cart",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "4|xP4w1gBZn1z85bbB259evY4vC6XEPv6rn4umce3Q092fa544",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": []
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8002/api/v1/cart/items/5",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "v1",
+            "cart",
+            "items",
+            "5"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cart checkout Api",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "4|xP4w1gBZn1z85bbB259evY4vC6XEPv6rn4umce3Q092fa544",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": []
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8002/api/v1/cart/checkout",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "v1",
+            "cart",
+            "checkout"
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }
